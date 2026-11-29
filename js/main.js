@@ -1,11 +1,11 @@
 /** Starts the page: theme, render, intro, then interaction. */
-import { getActiveConfig } from "./config.js?v=33";
-import { renderSite, openFromHash } from "./render.js?v=33";
-import { runLoader } from "./loader.js?v=33";
-import { applyTheme, initNav } from "./nav.js?v=33";
-import { initReveal } from "./reveal.js?v=33";
-import { initContact } from "./contact.js?v=33";
-import { initCursor } from "./cursor.js?v=33";
+import { getActiveConfig } from "./config.js?v=34";
+import { renderSite, openFromHash } from "./render.js?v=34";
+import { runLoader } from "./loader.js?v=34";
+import { applyTheme, initNav } from "./nav.js?v=34";
+import { initReveal } from "./reveal.js?v=34";
+import { initContact } from "./contact.js?v=34";
+import { initCursor } from "./cursor.js?v=34";
 
 const activeConfig = getActiveConfig();
 let heroIntroStarted = false;

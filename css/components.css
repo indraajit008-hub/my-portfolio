@@ -45,30 +45,6 @@
   border-color: var(--accent);
 }
 
-.btn--whatsapp {
-  background: var(--whatsapp);
-  color: var(--whatsapp-ink);
-  border-color: var(--whatsapp);
-  font-weight: 700;
-}
-
-.btn--whatsapp:hover {
-  color: var(--whatsapp-ink);
-}
-
-.btn--gradient {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: var(--accent-ink);
-  border-color: transparent;
-  font-weight: 700;
-}
-
-.btn--gradient:hover {
-  color: var(--accent-ink);
-  box-shadow: 0 8px 24px var(--glow);
-  border-color: transparent;
-}
-
 .btn--github {
   background: var(--bg-elev);
   color: var(--text);
@@ -392,6 +368,7 @@ html.js .loader:not([hidden]) {
     text-shadow: 0 0 16px var(--accent), 0 0 28px rgba(138, 180, 255, 0.55);
     color: #ffffff;
   }
+
   40% {
     opacity: 0.85;
     text-shadow: 0 0 12px var(--accent), 0 0 22px rgba(138, 180, 255, 0.4);
@@ -408,6 +385,7 @@ html.js .loader:not([hidden]) {
   0% {
     letter-spacing: 0.12em;
   }
+
   100% {
     letter-spacing: -0.02em;
   }
@@ -417,9 +395,11 @@ html.js .loader:not([hidden]) {
   0% {
     text-shadow: 0 0 8px rgba(138, 180, 255, 0.3);
   }
+
   45% {
     text-shadow: 0 0 18px var(--accent), 0 0 32px rgba(138, 180, 255, 0.55), 0 0 45px rgba(138, 180, 255, 0.25);
   }
+
   100% {
     text-shadow: none;
   }

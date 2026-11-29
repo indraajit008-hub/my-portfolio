@@ -1,5 +1,5 @@
 /** Sticky nav, scroll progress bar, mobile menu, active section. */
-import { icon } from "./render.js?v=33";
+import { icon } from "./render.js?v=34";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([tabindex="-1"]), textarea, select, [tabindex]:not([tabindex="-1"])';
 

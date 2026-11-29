@@ -1154,33 +1154,48 @@ function renderContact(config) {
   const linkedinUrl = safeUrl((config.socials || {}).linkedin);
   const linkedinBtn = linkedinUrl
     ? el("a", {
-      class: "btn btn--gradient contact__social-btn",
+      class: "btn contact__social-btn",
       href: linkedinUrl,
       target: "_blank",
-      rel: "noopener noreferrer"
-    }, [icon("linkedin"), "Connect on LinkedIn", icon("external-link")])
+      rel: "noopener noreferrer",
+      "aria-label": "LinkedIn"
+    }, [
+      icon("linkedin"),
+      el("span", { class: "contact__social-label", text: "LinkedIn" }),
+      icon("external-link")
+    ])
     : null;
 
   const githubUrl = safeUrl((config.socials || {}).github);
   const githubBtn = githubUrl
     ? el("a", {
-      class: "btn btn--github contact__social-btn",
+      class: "btn contact__social-btn",
       href: githubUrl,
       target: "_blank",
-      rel: "noopener noreferrer"
-    }, [icon("github"), "GitHub", icon("external-link")])
+      rel: "noopener noreferrer",
+      "aria-label": "GitHub"
+    }, [
+      icon("github"),
+      el("span", { class: "contact__social-label", text: "GitHub" }),
+      icon("external-link")
+    ])
     : null;
 
   const whatsapp = whatsappOk
     ? el("a", {
-      class: "btn btn--whatsapp contact__social-btn",
+      class: "btn contact__social-btn",
       href: `https://wa.me/${digits}?text=${encodeURIComponent(greeting)}`,
       target: "_blank",
-      rel: "noopener noreferrer"
-    }, [icon("whatsapp"), "Chat on WhatsApp", icon("external-link")])
+      rel: "noopener noreferrer",
+      "aria-label": "WhatsApp"
+    }, [
+      icon("whatsapp"),
+      el("span", { class: "contact__social-label", text: "WhatsApp" }),
+      icon("external-link")
+    ])
     : null;
 
-  const socialRow = el("div", { class: "contact__social-row" }, [
+  const socialList = el("div", { class: "contact__social-list" }, [
     linkedinBtn,
     githubBtn,
     whatsapp
@@ -1225,7 +1240,7 @@ function renderContact(config) {
         mailLink ? el("li", {}, [mailLink]) : null,
         config.location ? el("li", {}, [el("p", { text: config.location })]) : null
       ]),
-      socialRow
+      socialList
     ]),
     form
   ]));

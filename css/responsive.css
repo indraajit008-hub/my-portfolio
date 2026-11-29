@@ -160,7 +160,7 @@
 }
 
 @media (forced-colors: active) {
-  .btn, .card, .chip, .icon-btn, .hero__frame, .field input, .field textarea, .status {
+  .btn, .card, .chip, .icon-btn, .contact__social-btn, .hero__frame, .field input, .field textarea, .status {
     border: 1px solid CanvasText;
   }
 }
