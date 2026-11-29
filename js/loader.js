@@ -48,7 +48,7 @@ export function runLoader({ name, onDone }) {
   document.body.classList.add("is-locked");
   if (skip) skip.addEventListener("click", finish);
 
-  // Exact timing: 1550ms allows the slower name reveal and underline drawing to finish smoothly
-  const total = 1550;
+  // Timing: 1750ms allows the letter-by-letter glow reveal and soft pulse to complete smoothly
+  const total = 1750;
   window.setTimeout(finish, total);
 }
