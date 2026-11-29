@@ -853,13 +853,25 @@ html.js.hero--ready .hero-seq {
 .profile-card__ext,
 .social-card__ext { margin-inline-start: auto; color: var(--text-dim); }
 
-.contact__cta { margin-top: var(--s-5); }
+.contact__social-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  margin-top: var(--s-5);
+}
 
-.contact__socials {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
-  gap: var(--s-3);
-  margin-top: var(--s-4);
+.contact__social-btn {
+  font-size: var(--fs-sm);
+  padding: 0.7rem 1.1rem;
+  min-height: 44px;
+  line-height: 1.2;
+}
+
+.contact__social-btn svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
 }
 
 .contact__grid { display: grid; gap: var(--s-7); }

@@ -1151,44 +1151,40 @@ function renderContact(config) {
   const digits = String(config.whatsapp || "").replace(/\D/g, "");
   const whatsappOk = digits.length >= 8 && digits === String(config.whatsapp || "").trim();
   const greeting = "Hi, I saw your portfolio and wanted to talk about ...";
-  const whatsapp = whatsappOk
-    ? el("a", {
-      class: "btn btn--whatsapp",
-      href: `https://wa.me/${digits}?text=${encodeURIComponent(greeting)}`,
-      target: "_blank",
-      rel: "noopener noreferrer"
-    }, [icon("whatsapp"), "Chat on WhatsApp"])
-    : null;
   const linkedinUrl = safeUrl((config.socials || {}).linkedin);
   const linkedinBtn = linkedinUrl
     ? el("a", {
-      class: "btn btn--gradient",
+      class: "btn btn--gradient contact__social-btn",
       href: linkedinUrl,
       target: "_blank",
       rel: "noopener noreferrer"
     }, [icon("linkedin"), "Connect on LinkedIn", icon("external-link")])
     : null;
 
-  const socialCards = [
-    ["github", "GitHub", "Explore repositories"],
-    ["instagram", "Instagram", "Follow updates"]
-  ].map(([key, label, sub]) => {
-    const url = safeUrl((config.socials || {})[key]);
-    if (!url || !/^https?:/i.test(url)) return null;
-    return el("a", {
-      class: "social-card",
-      href: url,
+  const githubUrl = safeUrl((config.socials || {}).github);
+  const githubBtn = githubUrl
+    ? el("a", {
+      class: "btn btn--github contact__social-btn",
+      href: githubUrl,
       target: "_blank",
       rel: "noopener noreferrer"
-    }, [
-      el("span", { class: "social-card__icon" }, [icon(key)]),
-      el("div", {}, [
-        el("p", { class: "social-card__title", text: label }),
-        el("p", { class: "social-card__sub", text: sub })
-      ]),
-      el("span", { class: "social-card__ext" }, [icon("external-link")])
-    ]);
-  }).filter(Boolean);
+    }, [icon("github"), "GitHub", icon("external-link")])
+    : null;
+
+  const whatsapp = whatsappOk
+    ? el("a", {
+      class: "btn btn--whatsapp contact__social-btn",
+      href: `https://wa.me/${digits}?text=${encodeURIComponent(greeting)}`,
+      target: "_blank",
+      rel: "noopener noreferrer"
+    }, [icon("whatsapp"), "Chat on WhatsApp", icon("external-link")])
+    : null;
+
+  const socialRow = el("div", { class: "contact__social-row" }, [
+    linkedinBtn,
+    githubBtn,
+    whatsapp
+  ].filter(Boolean));
 
   const mailLink = email
     ? el("a", { href: `mailto:${email}` }, [icon("mail"), email])
@@ -1215,8 +1211,7 @@ function renderContact(config) {
       el("p", { class: "field__error", id: "error-message", role: "alert" })
     ]),
     el("div", { class: "cluster contact__actions" }, [
-      email ? el("button", { class: "btn btn--primary", type: "submit", text: "Send email" }) : null,
-      whatsapp
+      email ? el("button", { class: "btn btn--primary", type: "submit", text: "Send email" }) : null
     ]),
     el("p", { class: "form-note", id: "contact-status", "aria-live": "polite" })
   ]);
@@ -1230,8 +1225,7 @@ function renderContact(config) {
         mailLink ? el("li", {}, [mailLink]) : null,
         config.location ? el("li", {}, [el("p", { text: config.location })]) : null
       ]),
-      linkedinBtn ? el("div", { class: "contact__cta" }, [linkedinBtn]) : null,
-      socialCards.length ? el("div", { class: "contact__socials" }, socialCards) : null
+      socialRow
     ]),
     form
   ]));
