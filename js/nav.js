@@ -1,41 +1,20 @@
-/** Sticky nav, scroll progress bar, mobile menu, active section, and theme toggle. */
-import { icon } from "./render.js?v=27";
+/** Sticky nav, scroll progress bar, mobile menu, active section. */
+import { icon } from "./render.js?v=28";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([tabindex="-1"]), textarea, select, [tabindex]:not([tabindex="-1"])';
 
-export function applyTheme(next) {
+export function applyTheme() {
   const root = document.documentElement;
-  let theme = next;
-  if (theme !== "light" && theme !== "dark") {
-    try {
-      const saved = localStorage.getItem("theme");
-      if (saved === "light" || saved === "dark") theme = saved;
-    } catch (error) {
-      theme = "";
-    }
-  }
-  if (theme !== "light" && theme !== "dark") {
-    theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-  }
-  root.setAttribute("data-theme", theme);
-  const color = theme === "light" ? "#f6f7fb" : "#07080b";
+  root.setAttribute("data-theme", "dark");
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", color);
-  const button = document.querySelector(".nav__theme");
-  if (button) {
-    const light = theme === "light";
-    button.setAttribute("aria-pressed", light ? "true" : "false");
-    button.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
-    button.replaceChildren(icon(light ? "moon" : "sun"));
-  }
-  return theme;
+  if (meta) meta.setAttribute("content", "#07080b");
+  return "dark";
 }
 
 export function initNav() {
   const header = document.querySelector(".site-header");
   const toggle = document.querySelector(".nav__toggle");
   const menu = document.getElementById("nav-menu");
-  const themeButton = document.querySelector(".nav__theme");
   const desktop = window.matchMedia("(min-width: 920px)");
 
   desktop.addEventListener("change", (e) => {
@@ -148,19 +127,6 @@ export function initNav() {
         event.preventDefault();
         first.focus();
       }
-    });
-  }
-
-  if (themeButton) {
-    applyTheme(document.documentElement.getAttribute("data-theme"));
-    themeButton.addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
-      try {
-        localStorage.setItem("theme", current);
-      } catch (error) {
-        /* Theme still changes for this visit. */
-      }
-      applyTheme(current);
     });
   }
 }

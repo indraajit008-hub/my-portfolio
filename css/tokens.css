@@ -73,21 +73,3 @@
 
   color-scheme: dark;
 }
-
-[data-theme="light"] {
-  --bg: #f6f7fb;
-  --bg-elev: #ffffff;
-  --bg-elev-2: #eef0f7;
-  --line: #dfe2ee;
-  --text: #0b0d14;
-  --text-mute: #4a4f63;
-  --text-dim: #5c6174;
-  --accent: var(--accent-config-light, #2f5bd8);
-  --accent-2: #6d28d9;
-  --accent-ink: #ffffff;
-  --glow: rgba(47, 91, 216, 0.16);
-  --danger: #b42318;
-  --header-bg: rgba(246, 247, 251, 0.7);
-  --nav-shadow: 0 8px 30px rgba(11, 13, 20, 0.08);
-  color-scheme: light;
-}

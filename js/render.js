@@ -290,12 +290,6 @@ function renderNav(config) {
         return el("li", {}, [el("a", linkAttrs)]);
       })),
       el("div", { class: "nav__actions" }, [
-        el("button", {
-          class: "icon-btn nav__theme",
-          type: "button",
-          "aria-label": "Switch to light theme",
-          "aria-pressed": "false"
-        }, [icon("sun")]),
         el("a", { class: "btn btn--primary nav__hire", href: "#contact", text: "Hire me" })
       ])
     ])
@@ -1099,13 +1093,6 @@ function renderAchievements(config) {
     ]),
     el("div", { class: "learning-dir__panel", id: "learning-dir-panel" }, [
       el("div", { class: "learning-dir__inner" }, [
-        certs.length > 8 ? el("input", {
-          type: "search",
-          class: "learning-dir__search",
-          id: "learning-dir-search",
-          placeholder: "Filter certificates...",
-          "aria-label": "Filter certificates"
-        }) : null,
         el("div", { class: "learning-dir__scroll" }, [
           el("div", { class: "learning-dir__chips", id: "learning-dir-chips" }, sortedCerts.map((cert) => buildCertChip(cert, cert.originalIndex)))
         ])
@@ -1124,21 +1111,11 @@ function renderAchievements(config) {
 
   const toggle = document.getElementById("learning-dir-toggle");
   const box = document.getElementById("timeline-certificates");
-  const search = document.getElementById("learning-dir-search");
   if (toggle && box) {
     toggle.addEventListener("click", () => {
       const open = toggle.getAttribute("aria-expanded") === "true";
       toggle.setAttribute("aria-expanded", !open ? "true" : "false");
       box.classList.toggle("is-open", !open);
-    });
-  }
-  if (search) {
-    search.addEventListener("input", () => {
-      const q = search.value.trim().toLowerCase();
-      document.querySelectorAll("#learning-dir-chips .cert-chip").forEach((chip) => {
-        const match = !q || chip.textContent.toLowerCase().includes(q);
-        chip.hidden = !match;
-      });
     });
   }
 }
