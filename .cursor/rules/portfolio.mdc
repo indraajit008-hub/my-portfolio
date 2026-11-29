@@ -1,0 +1,12 @@
+---
+description: Portfolio project conventions
+alwaysApply: true
+---
+- Stack: plain HTML, CSS, JavaScript modules. No frameworks, no build step.
+- All personal content lives in js/config.js only.
+- Use design tokens from css/tokens.css; never hardcode colors or spacing.
+- Never use innerHTML with config strings; use textContent and createElement.
+- Keep every JS file small with a one-line header comment.
+- Respect prefers-reduced-motion and keep focus outlines visible.
+- Mobile first. Test 320, 390, 768, 1024, 1440 widths.
+- External links need rel="noopener noreferrer".

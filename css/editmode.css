@@ -1,0 +1,333 @@
+/* css/editmode.css — Styles for inline editing, toolbar, dialogs, and controls */
+
+body.is-edit-mode {
+  padding-bottom: 96px !important;
+}
+
+/* Dashed outlines on editable text */
+body.is-edit-mode [contenteditable] {
+  outline: 1.5px dashed var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+  cursor: text;
+  min-height: 1.2em;
+  display: inline-block;
+  transition: outline-color var(--dur-fast), background-color var(--dur-fast);
+}
+
+body.is-edit-mode [contenteditable]:hover {
+  outline-color: #ffffff;
+}
+
+body.is-edit-mode [contenteditable]:focus {
+  outline: 2px solid var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+body.is-edit-mode p[contenteditable],
+body.is-edit-mode h1[contenteditable],
+body.is-edit-mode h2[contenteditable],
+body.is-edit-mode h3[contenteditable],
+body.is-edit-mode h4[contenteditable] {
+  display: block;
+}
+
+/* Tag editor vs chips */
+.card__tags-edit {
+  display: none;
+  font-size: var(--fs-xs);
+  color: var(--text-mute);
+  padding: 0.25rem 0.5rem;
+}
+
+body.is-edit-mode .card__tags-chips {
+  display: none !important;
+}
+
+body.is-edit-mode .card__tags-edit {
+  display: block !important;
+}
+
+/* Relative positioning for items with delete buttons */
+body.is-edit-mode .service,
+body.is-edit-mode .card,
+body.is-edit-mode .process__step,
+body.is-edit-mode .timeline__item {
+  position: relative !important;
+}
+
+/* Remove button (×) */
+.edit-remove-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--bg-elev-2);
+  color: var(--text-mute);
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all var(--dur-fast);
+}
+
+.edit-remove-btn:hover {
+  background: var(--danger);
+  color: #ffffff;
+  border-color: var(--danger);
+  transform: scale(1.1);
+}
+
+.chip-remove-btn {
+  margin-left: 0.4rem;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text-dim);
+  border: none;
+  background: none;
+  padding: 0 2px;
+}
+
+.chip-remove-btn:hover {
+  color: var(--danger);
+}
+
+/* Add buttons */
+.edit-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0.5rem 1.25rem;
+  margin-top: 1rem;
+  border: 1.5px dashed var(--accent);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--accent);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--dur-fast);
+}
+
+.edit-add-btn:hover {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  border-style: solid;
+}
+
+/* Fixed Bottom Toolbar */
+.edit-toolbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: rgba(15, 17, 23, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--line);
+  padding: 0.65rem clamp(1rem, 4vw, 2.5rem);
+  padding-bottom: calc(0.65rem + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.edit-toolbar__container {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.edit-toolbar__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.edit-toolbar__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--warning);
+  box-shadow: 0 0 10px var(--warning);
+  animation: pulse-dot 1.8s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.edit-toolbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.edit-toolbar__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0.4rem 0.9rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--bg-elev-2);
+  color: var(--text);
+  cursor: pointer;
+  transition: all var(--dur-fast);
+}
+
+.edit-toolbar__btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.edit-toolbar__btn--lock {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+  font-weight: 700;
+}
+
+.edit-toolbar__btn--lock:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.edit-toolbar__btn--reset {
+  color: var(--danger);
+}
+
+.edit-toolbar__btn--reset:hover {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 15%, transparent);
+}
+
+/* Storage warning banner */
+.edit-storage-warning {
+  font-size: var(--fs-xs);
+  color: var(--warning);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+  border: 1px solid var(--warning);
+}
+
+/* Edit Dialogs */
+.edit-dialog {
+  padding: 2rem;
+  max-width: 580px;
+  width: 90vw;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  color: var(--text);
+  box-shadow: var(--shadow-pop);
+}
+
+.edit-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+}
+
+.edit-dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.edit-dialog__title {
+  font-size: var(--fs-lg);
+  font-weight: 800;
+}
+
+.edit-dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.edit-field label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-mute);
+}
+
+.edit-field input,
+.edit-field textarea {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  color: var(--text);
+  font-size: var(--fs-sm);
+}
+
+.edit-field input:focus,
+.edit-field textarea:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+
+.edit-dialog__note {
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--text-mute);
+  padding: 0.75rem 1rem;
+  border-radius: var(--r-md);
+  background: var(--bg-elev-2);
+  border-left: 3px solid var(--warning);
+  margin-top: 0.5rem;
+}
+
+.edit-json-box {
+  width: 100%;
+  height: 240px;
+  font-family: monospace;
+  font-size: 0.8rem;
+  background: #000000;
+  color: #3ddc97;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  resize: vertical;
+  white-space: pre;
+}
+
+.edit-dialog__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+

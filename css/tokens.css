@@ -1,0 +1,93 @@
+:root {
+  /* Colors */
+  --bg: #07080b;
+  --bg-elev: #0f1117;
+  --bg-elev-2: #151823;
+  --line: #232634;
+  --text: #f2f3f7;
+  --text-mute: #9a9fb2;
+  --text-dim: #8e93a8;
+  --accent: var(--accent-config, #8ab4ff);
+  --accent-2: #b983ff;
+  --accent-ink: #06101f;
+  --glow: rgba(138, 180, 255, 0.22);
+  --success: #3ddc97;
+  --warning: #ffcf5c;
+  --danger: #ff8d8d;
+  --whatsapp: #25d366;
+  --whatsapp-ink: #04210f;
+  --header-bg: rgba(7, 8, 11, 0.7);
+  --nav-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+
+  /* Typography */
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.9rem;
+  --fs-base: 1rem;
+  --fs-md: 1.15rem;
+  --fs-lg: clamp(1.4rem, 2.2vw, 1.8rem);
+  --fs-xl: clamp(2rem, 5vw, 3.4rem);
+  --fs-2xl: clamp(2.4rem, 7vw, 4.6rem);
+  --fs-hero: clamp(3rem, 11vw, 8rem);
+
+  /* Spacing */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-10: 8rem;
+
+  /* Layout */
+  --container: 1200px;
+  --pad-x: clamp(1rem, 5vw, 3rem);
+  --section-y: clamp(4rem, 10vw, 7rem);
+  --nav-h: 64px;
+
+  /* Shape */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-pill: 999px;
+  --shadow-pop: 0 20px 60px rgba(0, 0, 0, 0.45);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-slow: 700ms;
+  --intro-duration: 2.4s;
+  --intro-stagger: 100ms;
+  --intro-delay: 0.2s;
+  --photo-radius: 28px;
+  --float-duration: 6s;
+  --float-distance: 14px;
+  --tilt-max: 8;
+  --orbit-speed-1: 45s;
+  --orbit-speed-2: 70s;
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f6f7fb;
+  --bg-elev: #ffffff;
+  --bg-elev-2: #eef0f7;
+  --line: #dfe2ee;
+  --text: #0b0d14;
+  --text-mute: #4a4f63;
+  --text-dim: #5c6174;
+  --accent: var(--accent-config-light, #2f5bd8);
+  --accent-2: #6d28d9;
+  --accent-ink: #ffffff;
+  --glow: rgba(47, 91, 216, 0.16);
+  --danger: #b42318;
+  --header-bg: rgba(246, 247, 251, 0.7);
+  --nav-shadow: 0 8px 30px rgba(11, 13, 20, 0.08);
+  color-scheme: light;
+}

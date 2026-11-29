@@ -1,0 +1,22 @@
+{
+  "name": "Indraajit B | Portfolio",
+  "short_name": "Indraajit B",
+  "description": "Portfolio of Indraajit B, engineering student and web developer.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07080b",
+  "theme_color": "#07080b",
+  "icons": [
+    {
+      "src": "assets/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "assets/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
+
