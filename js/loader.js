@@ -1,28 +1,17 @@
-/** Shows the name once per visit, then reveals the page. */
+/** Shows the centered name intro with underline, then reveals the Home page. */
 
 export function runLoader({ name, onDone }) {
   const loader = document.getElementById("loader");
   const nameEl = document.getElementById("loader-name");
   const skip = document.getElementById("loader-skip");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let seen = false;
-  try {
-    seen = sessionStorage.getItem("seenIntro") === "1";
-  } catch (error) {
-    seen = false;
-  }
 
   let finished = false;
   function finish() {
     if (finished) return;
     finished = true;
-    try {
-      sessionStorage.setItem("seenIntro", "1");
-    } catch (error) {
-      /* Storage can be blocked. The page still works. */
-    }
     document.body.classList.remove("is-locked");
-    if (!loader || reduce || seen) {
+    if (!loader || reduce) {
       if (loader) {
         loader.hidden = true;
         loader.setAttribute("aria-hidden", "true");
@@ -30,20 +19,21 @@ export function runLoader({ name, onDone }) {
       onDone();
       return;
     }
+    // Start Home page reveal immediately while loader smoothly dissolves (zero blank delay)
     loader.classList.add("is-done");
+    onDone();
     window.setTimeout(() => {
       loader.hidden = true;
       loader.setAttribute("aria-hidden", "true");
-      onDone();
-    }, 600);
+    }, 320);
   }
 
-  if (reduce || seen || !loader || !nameEl) {
+  if (reduce || !loader || !nameEl) {
     finish();
     return;
   }
 
-  const letters = Array.from(name || " ");
+  const letters = Array.from(name || "Indraajit B");
   nameEl.replaceChildren();
   letters.forEach((char, index) => {
     const span = document.createElement("span");
@@ -58,7 +48,7 @@ export function runLoader({ name, onDone }) {
   document.body.classList.add("is-locked");
   if (skip) skip.addEventListener("click", finish);
 
-  /* Leave room for the 600ms fade so the intro stays under 2 seconds. */
-  const total = Math.min(1400, 900 + letters.length * 35);
+  // Exact timing: 1550ms allows the slower name reveal and underline drawing to finish smoothly
+  const total = 1550;
   window.setTimeout(finish, total);
 }

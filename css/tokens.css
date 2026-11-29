@@ -61,9 +61,9 @@
   --dur-fast: 150ms;
   --dur-base: 300ms;
   --dur-slow: 700ms;
-  --intro-duration: 3.0s;
-  --intro-stagger: 110ms;
-  --intro-delay: 0.15s;
+  --intro-duration: 2.4s;
+  --intro-stagger: 100ms;
+  --intro-delay: 0.2s;
   --photo-radius: 28px;
   --float-duration: 6s;
   --float-distance: 14px;

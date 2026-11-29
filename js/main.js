@@ -1,11 +1,11 @@
 /** Starts the page: theme, render, intro, then interaction. */
-import { getActiveConfig } from "./config.js?v=31";
-import { renderSite, openFromHash } from "./render.js?v=31";
-import { runLoader } from "./loader.js?v=31";
-import { applyTheme, initNav } from "./nav.js?v=31";
-import { initReveal } from "./reveal.js?v=31";
-import { initContact } from "./contact.js?v=31";
-import { initCursor } from "./cursor.js?v=31";
+import { getActiveConfig } from "./config.js?v=32";
+import { renderSite, openFromHash } from "./render.js?v=32";
+import { runLoader } from "./loader.js?v=32";
+import { applyTheme, initNav } from "./nav.js?v=32";
+import { initReveal } from "./reveal.js?v=32";
+import { initContact } from "./contact.js?v=32";
+import { initCursor } from "./cursor.js?v=32";
 
 const activeConfig = getActiveConfig();
 let heroIntroStarted = false;
@@ -24,13 +24,16 @@ function runHeroIntro(instant) {
   }
 
   root.classList.add("hero--animate");
-  const totalMs = 3000;
+  // Immediately reveal Home page hero content with fast, snappy transitions
+  window.setTimeout(() => {
+    root.classList.add("hero--seq-ready");
+  }, 40);
 
   window.setTimeout(() => {
     root.classList.add("hero--ready");
     window.__introDone = true;
     window.dispatchEvent(new CustomEvent("intro:done"));
-  }, totalMs);
+  }, 400);
 }
 
 function startPage(instantIntro = false) {
@@ -47,20 +50,19 @@ async function boot() {
   applyTheme();
   renderSite(activeConfig);
 
-  const loader = document.getElementById("loader");
-  if (loader) {
-    loader.hidden = true;
-    loader.setAttribute("aria-hidden", "true");
-  }
-  document.body.classList.remove("is-locked");
-
   const isEditMode = window.location.hash === "#edit";
   if (isEditMode) {
+    const loader = document.getElementById("loader");
+    if (loader) {
+      loader.hidden = true;
+      loader.setAttribute("aria-hidden", "true");
+    }
+    document.body.classList.remove("is-locked");
     startPage(true);
     const { initEditMode } = await import("./editmode.js");
     initEditMode(activeConfig, () => renderSite(activeConfig));
   } else {
-    startPage(false);
+    runLoader({ name: activeConfig.name, onDone: () => startPage(false) });
   }
 
   // If visitor appends #edit while on page, transition into edit mode
