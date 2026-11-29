@@ -373,6 +373,7 @@ html.js .loader:not([hidden]) {
     opacity: 0.85;
     text-shadow: 0 0 12px var(--accent), 0 0 22px rgba(138, 180, 255, 0.4);
   }
+
   100% {
     opacity: 1;
     transform: none;
