@@ -1170,7 +1170,6 @@ function renderContact(config) {
     : null;
 
   const socialCards = [
-    ["linkedin", "LinkedIn", "Connect professionally"],
     ["github", "GitHub", "Explore repositories"],
     ["instagram", "Instagram", "Follow updates"]
   ].map(([key, label, sub]) => {

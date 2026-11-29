@@ -20,7 +20,7 @@ export const SITE_CONFIG = Object.freeze({
     { label: "Career Focus", value: "AI & Cybersecurity" },
     { label: "Core Strengths", value: "Building AI Applications · Problem Solving · UI/UX Design" }
   ],
-  location: "Tamil Nadu, India",
+  location: "Salem, Tamil Nadu, India",
   email: "indraajit008@gmail.com",
   whatsapp: "919080982604",
   resumeUrl: "",
