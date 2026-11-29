@@ -13,7 +13,7 @@ export const SITE_CONFIG = Object.freeze({
     "Through projects like TraceShield AI, LineGuard Assist, PollTrack AI, Learn Mate, and other productivity and learning tools, I’m continuously improving my skills in development, problem-solving, and UI/UX design.",
     "I believe in learning by building, experimenting with new ideas, and creating technology that solves real-world problems."
   ],
-  photo: "assets/img/indraajit.jpg?v=3",
+  photo: "assets/img/indraajit.webp?v=3",
   aboutDetails: [
     { label: "Education", value: "B.E. Computer Science and Engineering" },
     { label: "College", value: "Mahendra Engineering College, Namakkal" },

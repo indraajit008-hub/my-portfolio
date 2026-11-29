@@ -15,10 +15,28 @@
 }
 
 .hero__title {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
   font-size: clamp(2.25rem, 6.2vw, 5.25rem);
   max-width: 100%;
   white-space: nowrap;
   overflow-wrap: normal;
+}
+
+.hero__title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  border-radius: var(--r-pill);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .hero__title--long { font-size: clamp(2rem, 8vw, 4.5rem); max-width: 100%; white-space: normal; }
@@ -29,14 +47,18 @@
 
 html.js:not(.hero--ready) .hero__letter {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(20px);
   animation: hero-safety 400ms ease 4s forwards;
 }
 
 html.js.hero--animate .hero__letter {
   animation:
-    hero-letter-in calc(var(--intro-duration) * 0.54) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--intro-delay) + var(--i) * var(--intro-stagger)) forwards,
+    hero-letter-in calc(var(--intro-duration) * 0.48) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--intro-delay) + var(--i) * var(--intro-stagger)) forwards,
     hero-safety 400ms ease 4s forwards;
+}
+
+html.js.hero--animate .hero__title::after {
+  animation: hero-underline-draw 850ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--intro-delay) + 9 * var(--intro-stagger)) forwards;
 }
 
 html.js.hero--ready .hero__letter {
@@ -45,26 +67,29 @@ html.js.hero--ready .hero__letter {
   animation: none;
 }
 
-html.js:not(.hero--seq-ready):not(.hero--ready) .hero-seq {
-  opacity: 0;
-  transform: translateY(14px);
-  animation: hero-safety 400ms ease 4s forwards;
-}
-
-html.js .hero-seq {
-  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(var(--seq, 0) * 150ms);
-}
-
-html.js.hero--seq-ready .hero-seq,
-html.js.hero--ready .hero-seq {
+html.js.hero--ready .hero__title::after {
+  transform: scaleX(1);
   opacity: 1;
-  transform: none;
+  animation: none;
 }
 
 @keyframes hero-letter-in {
-  from { opacity: 0; transform: translateY(24px); }
+  from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: none; }
+}
+
+@keyframes hero-underline-draw {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
 }
 
 @keyframes hero-safety {

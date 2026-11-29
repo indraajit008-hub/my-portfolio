@@ -310,8 +310,10 @@ function renderHero(config) {
       fetchpriority: "high"
     });
     img.addEventListener("error", () => {
-      if (img.src.endsWith(".jpg")) {
-        img.src = img.src.replace(/\.jpg$/i, ".webp");
+      if (img.src.includes(".webp")) {
+        img.src = img.src.replace(/\.webp/i, ".jpg");
+      } else if (img.src.includes(".jpg")) {
+        img.src = img.src.replace(/\.jpg/i, ".webp");
       } else {
         frame.replaceChildren(fallback);
       }
