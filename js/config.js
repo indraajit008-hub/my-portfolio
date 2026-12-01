@@ -18,7 +18,7 @@ export const SITE_CONFIG = Object.freeze({
     { label: "Education", value: "B.E. Computer Science and Engineering" },
     { label: "College", value: "Mahendra Engineering College, Namakkal" },
     { label: "Career Focus", value: "AI & Cybersecurity" },
-    { label: "Core Strengths", value: "Building AI Applications · Problem Solving · UI/UX Design" }
+    { label: "Core Strengths", value: "AI Application Development · AI-Powered App Building · Problem Solving" }
   ],
   location: "Salem, Tamil Nadu, India",
   email: "indraajit008@gmail.com",

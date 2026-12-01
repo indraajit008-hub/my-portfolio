@@ -570,7 +570,7 @@ function renderAbout(config) {
     { label: "Education", value: "B.E. Computer Science and Engineering" },
     { label: "College", value: "Mahendra Engineering College, Namakkal" },
     { label: "Career Focus", value: "AI & Cybersecurity" },
-    { label: "Core Strengths", value: "Building AI Applications · Problem Solving · UI/UX Design" }
+    { label: "Core Strengths", value: "AI Application Development · AI-Powered App Building · Problem Solving" }
   ];
 
   const detailsList = el("div", { class: "about-details", "data-reveal": "", style: "--reveal-delay: 180ms" }, details.map((d) => el("div", { class: "about-detail-row" }, [
